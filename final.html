@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+font-family: Arial, sans-serif;
+background: linear-gradient(135deg,#045aa4,#02464a , rgb(0, 0, 61));
+text-align:center;
+color:white;
+padding-top:40px;
+}
+button{
+    background-color: rgb(17, 49, 49);
+    border: 0;
+    border-style: dashed;
+}
+button:hover{
+    background-color: #304a61;
+    border: 0;
+}
+.container{
+background:rgba(0,0,0,0.5);
+padding:30px;
+width:500px;
+margin:auto;
+border-radius:15px;
+}
+.mi{
+    color: aliceblue;
+}
+
+
+
+
+    </style>
+</head>
+<body>
+    <div class="container">
+
+<h1 class="mi">Final Result</h1>
+
+<div id="final"></div>
+
+<button onclick="restart()">Play Again</button>
+
+</div>
+
+<script>
+
+let player = Number(localStorage.getItem("playerTotal")) || 0
+let ai = Number(localStorage.getItem("aiTotal")) || 0
+
+let text=""
+
+if(player>ai){
+text=" You Win Overall!"
+}
+else if(ai>player){
+text=" AI Wins Overall!"
+}
+else{
+text="It's a Draw!"
+}
+
+document.getElementById("final").innerHTML =
+"Player Total: "+player+"<br>AI Total: "+ai+"<br><br>"+text
+
+function restart(){
+localStorage.clear()
+window.location.href="round 1.html"
+}
+
+</script>
+</body>
+</html>
